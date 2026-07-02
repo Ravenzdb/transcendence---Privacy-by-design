@@ -1,0 +1,29 @@
+<!-- LEGG TIL DETTE INNE I <div id="results">, ETTER TRACKER-DISPLAY -->
+<div id="premium-upsell" style="display: none; margin: 20px 0; padding: 20px; background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 16px; border: 1px solid #ff6b35;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h3 style="margin: 0; color: #ff6b35;">🛡️ Din personvern-score: <span id="privacy-score-number">0</span>/100</h3>
+            <div style="background: #333; height: 6px; border-radius: 3px; margin: 10px 0; width: 200px;">
+                <div id="privacy-score-bar" style="background: #ff6b35; height: 100%; width: 0%; border-radius: 3px; transition: width 1s;"></div>
+            </div>
+            <p id="privacy-score-message" style="color: #aaa; font-size: 14px; margin: 5px 0;"></p>
+        </div>
+        <button onclick="upgradeToPremium()" style="background: #ff6b35; border: none; padding: 12px 24px; border-radius: 40px; color: white; font-weight: bold; cursor: pointer; white-space: nowrap; animation: pulse 2s infinite;">
+            🚀 Få 7 dager gratis
+        </button>
+    </div>
+    <div style="display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+        <span style="font-size: 12px; color: #888;">✅ <span style="color: #00ff88;">Blokker</span> alle sporere</span>
+        <span style="font-size: 12px; color: #888;">✅ <span style="color: #00ff88;">VPN</span> inkludert</span>
+        <span style="font-size: 12px; color: #888;">✅ <span style="color: #00ff88;">Dark Web</span>-overvåking</span>
+        <span style="font-size: 12px; color: #888;">✅ <span style="color: #00ff88;">5</span> anonyme e-post</span>
+    </div>
+</div>
+
+<style>
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+</style>
