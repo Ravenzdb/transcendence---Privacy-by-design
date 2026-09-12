@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XIANTRONIX - The Unstoppable Browser</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent: #00d4ff;
+            --accent-2: #ff6b6b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f0f23;
+            --light: #f8fafc;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--light);
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        .logo-text {
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .cta-button {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .cta-button-secondary {
+            background: transparent;
+            border: 2px solid var(--border);
+        }
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(15, 15, 35, 1) 0%, rgba(15, 15, 35, 0) 100%);
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #00d4ff, #667eea, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .features { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            background: var(--primary);
+        }
+        .feature-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .feature-card p { color: rgba(255, 255, 255, 0.6); line-height: 1.6; }
+        .feature-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .feature-tag.new { background: rgba(0, 212, 255, 0.2); color: var(--accent); }
+        .feature-tag.popular { background: rgba(102, 126, 234, 0.2); color: #667eea; }
+        .feature-tag.pro { background: rgba(255, 107, 107, 0.2); color: var(--accent-2); }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--dark);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            animation: modalSlideIn 0.3s ease;
+        }
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .modal-close:hover { color: var(--light); }
+        .modal-body { padding: 1.5rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+        .password-toggle { position: relative; }
+        .password-toggle .form-input { padding-right: 2.5rem; }
+        .password-toggle-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        .password-toggle-icon:hover { color: var(--light); }
+        .form-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--light);
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.05); }
+        .btn-block { width: 100%; }
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .modal-footer a { color: var(--accent); text-decoration: none; }
+        .alert-overlay {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            animation: alertSlideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+            min-width: 300px;
+        }
+        @keyframes alertSlideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .alert.success { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .alert.warning { background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .alert.error { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .alert.info { background: rgba(0, 212, 255, 0.2); border: 1px solid rgba(0, 212, 255, 0.3); }
+        .alert-icon { font-size: 1.25rem; }
+        .alert-content { flex: 1; }
+        .alert-title { font-weight: 600; margin-bottom: 0.25rem; }
+        .alert-message { font-size: 0.9rem; opacity: 0.9; }
+        .alert-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: all 0.3s ease;
+        }
+        .alert-close:hover { color: var(--light); }
+        .dashboard {
+            display: none;
+            padding: 4rem 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .dashboard.active { display: block; }
+        .dashboard-nav {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        .dashboard-nav a {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .dashboard-nav a:hover { color: var(--light); background: rgba(255, 255, 255, 0.05); }
+        .dashboard-nav a.active { color: var(--light); background: rgba(102, 126, 234, 0.2); border-color: var(--accent); }
+        .dashboard-content { display: none; }
+        .dashboard-content.active { display: block; }
+        .dashboard-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .dashboard-stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+        .dashboard-stat-card h4 {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        .dashboard-stat-card .value { font-size: 2rem; font-weight: 800; color: var(--light); }
+        .dashboard-stat-card .change { font-size: 0.85rem; color: var(--success); margin-top: 0.25rem; }
+        @media (max-width: 768px) {
+            .hero { padding: 6rem 1rem 2rem; }
+            .header-content { flex-wrap: wrap; gap: 1rem; }
+            nav ul { display: none; }
+            .alert-overlay { left: 1rem; right: 1rem; top: 80px; }
+            .alert { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" onclick="scrollToTop(); return false;">
+                <div class="logo-icon"><i class="fas fa-rocket"></i></div>
+                <span class="logo-text">XIANTRONIX</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#features">Funksjoner</a></li>
+                    <li><a href="#earn">Tjen Penger</a></li>
+                    <li><a href="#privacy">Personvern</a></li>
+                    <li><a href="#business">For Bedrifter</a></li>
+                    <li><a href="#token">XTC Token</a></li>
+                    <li><a href="#vr">Meta Horizon</a></li>
+                    <li><a href="#perks">Perks</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="cta-button cta-button-secondary" onclick="openModal('login'); return false;">Logg inn</a>
+                <a href="#" class="cta-button" onclick="openModal('register'); return false;">Bli med</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>XIANTRONIX</h1>
+        <p class="subtitle">Nettleseren som endrer alt. Tjen penger, beskytt data, dominer markedet.</p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">$2000+</div>
+                <div class="stat-label">Årlig inntekt per bruker</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">$200K+</div>
+                <div class="stat-label">Spart per bedrift</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">10M+</div>
+                <div class="stat-label">Forventede brukere</div>
+            </div>
+        </div>
+        <div class="hero-actions">
+            <a href="#" class="cta-button cta-button-secondary" onclick="openModal('register'); return false;">Opprett konto</a>
+            <a href="#" class="cta-button" onclick="showDashboard(); return false;">Start Demo</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2 class="section-title">Alt du trenger i én nettleser</h2>
+            <p class="section-subtitle">Xiantronix kombinerer det beste fra alle verdener</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" onclick="highlightFeature('earn')">
+                <div class="feature-icon"><i class="fas fa-dollar-sign"></i></div>
+                <h3>Earn While You Browse</h3>
+                <p>Tjen over $2000 i året bare ved å bruke nettleseren. Annonser, søk, personvern - alt gir deg penger.</p>
+                <span class="feature-tag popular">Populært</span>
+            </div>
+            <div class="feature-card" onclick="highlightFeature('privacy')">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Ghost Protocol</h3>
+                <p>100% personvern. Ingen spor, ingen tracking, ingen datautveksling. Du er usynlig.</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+            <div class="feature-card" onclick="highlightFeature('business')">
+                <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Lead Protector</h3>
+                <p>Beskytt dine leads mot tyveri. Spar $200K+ i året med vår patenterte teknologi.</p>
+                <span class="feature-tag pro">Pro</span>
+            </div>
+            <div class="feature-card" onclick="highlightFeature('token')">
+                <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                <h3>XTC Token</h3>
+                <p>Deflasjonær cryptovaluta med 5% APY staking. Eie en del av plattformen.</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="earn" class="features">
+        <div class="section-header">
+            <h2 class="section-title">Tjen Penger på 7 måter</h2>
+            <p class="section-subtitle">Earn While You Browse - det enkleste du noengang har tjent penger på</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-ad"></i></div>
+                <h3>Annonser</h3>
+                <p>$0.10 - $1.00 per annonsen du ser</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('ad')">Start Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-search"></i></div>
+                <h3>Søk</h3>
+                <p>$0.05 per søk</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('search')">Start Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Personvern</h3>
+                <p>$0.01 per blokkert tracker</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('privacy')">Start Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Referanser</h3>
+                <p>$100 per person du rekrutterer</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('referral')">Start Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                <h3>Staking</h3>
+                <p>5% APY på XTC</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('staking')">Start Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-headphones"></i></div>
+                <h3>Lytte</h3>
+                <p>$0.02/min for musikk og podcasts</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('listening')">Start Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-video"></i></div>
+                <h3>Se Videoer</h3>
+                <p>$0.05/min for opplæringsinnhold</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('watching')">Start Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="privacy" class="features">
+        <div class="section-header">
+            <h2 class="section-title">Ghost Protocol</h2>
+            <p class="section-subtitle">100% personvern. Du er usynlig på nettet.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-fingerprint"></i></div>
+                <h3>Canvas Beskyttelse</h3>
+                <p>Blokkerer fingeravtrykk basert på canvas</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-video"></i></div>
+                <h3>WebRTC Beskyttelse</h3>
+                <p>Skjuler din ekte IP-adresse</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-cube"></i></div>
+                <h3>WebGL Beskyttelse</h3>
+                <p>Blokkerer 3D fingeravtrykk</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-microphone"></i></div>
+                <h3>Audio Beskyttelse</h3>
+                <p>Beskyttelse mot lydbasert sporing</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="business" class="features">
+        <div class="section-header">
+            <h2 class="section-title">Lead Protector</h2>
+            <p class="section-subtitle">Beskytt dine leads, kundedata og forretningshemmeligheter. Spar $200K+ i året.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                <h3>Lead Lock</h3>
+                <p>100% kryptering av alle leads og kundedata</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('leadlock')">Se Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                <h3>AI Sales Agent</h3>
+                <p>Automatiser salg med AI-drevne agenter</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('aiagent')">Se Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-search"></i></div>
+                <h3>Competitor Spy</h3>
+                <p>Anonym konkurrentanalyse</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('spy')">Se Demo</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Smart Analytics</h3>
+                <p>Avansert analyse med personvern</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('analytics')">Se Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="token" class="features">
+        <div class="section-header">
+            <h2 class="section-title">XTC Token</h2>
+            <p class="section-subtitle">Deflasjonær cryptovaluta med reelle fordeler</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                <h3>100M Total Supply</h3>
+                <p>Begrenset antall tokens</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-fire"></i></div>
+                <h3>10% Burn Rate</h3>
+                <p>Deflasjonær økonomi</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>5% APY Staking</h3>
+                <p>Tjen passiv inntekt</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-vote-yea"></i></div>
+                <h3>Governance</h3>
+                <p>Stemmerett på nye funksjoner</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="vr" class="features">
+        <div class="section-header">
+            <h2 class="section-title">Meta Horizon Integration</h2>
+            <p class="section-subtitle">Opplev Xiantronix i VR og AR - Full personvern i 3D</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-vr-cardboard"></i></div>
+                <h3>VR Nettlesing</h3>
+                <p>Bla gjennom nettet i full 3D med håndbevegelse kontroll</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-hand-pointer"></i></div>
+                <h3>Håndbevegelse Kontroll</h3>
+                <p>Naviger med hendene - ingen mus nødvendig</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                <h3>Øye-sporing</h3>
+                <p>Naturlig interaksjon med øyebevegelse</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>VR Personvern</h3>
+                <p>Full Ghost Protocol beskyttelse også i VR</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Multiplayer VR</h3>
+                <p>Samarbeid med kollegaer i virtuelle møterom</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-cube"></i></div>
+                <h3>3D Visualisering</h3>
+                <p>Se data og leads i 3D rom</p>
+                <span class="feature-tag new">Nyhet</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="perks" class="features">
+        <div class="section-header">
+            <h2 class="section-title">Brave-like Perks</h2>
+            <p class="section-subtitle">Tjen ekstra med å delta i vårt økosystem - som Brave, men bedre!</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-headphones"></i></div>
+                <h3>Lytte Belønninger</h3>
+                <p>$0.02 per minutt for musikk og podcasts</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('listening')">Start</button>
+                <span class="feature-tag popular">Populært</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-video"></i></div>
+                <h3>Video Belønninger</h3>
+                <p>$0.05 per minutt for opplæringsvideoer</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('watching')">Start</button>
+                <span class="feature-tag popular">Populært</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-poll"></i></div>
+                <h3>Undersøkelser</h3>
+                <p>$1 - $10 per fullført undersøkelse</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('survey')">Start</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                <h3>Spill Belønninger</h3>
+                <p>$0.50 - $5 for gaming oppgaver</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('gaming')">Start</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h3>Cashback</h3>
+                <p>2% - 10% cashback på alle kjøp via partnere</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('cashback')">Start</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-calendar"></i></div>
+                <h3>Daglige Bonuser</h3>
+                <p>$1 - $50 for daglig aktivitet</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('daily')">Start</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Månedlige Premier</h3>
+                <p>Topp 10 brukere vinner $100 - $1000</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('monthly')">Se Leaderboard</button>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-gift"></i></div>
+                <h3>XTC Airdrops</h3>
+                <p>Gratis XTC tokens for aktivitet</p>
+                <button class="btn btn-primary btn-block" onclick="startDemo('airdrop')">Kreve Airdrop</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+        <div class="section-header">
+            <h2 class="section-title">Velkommen til Dashboard</h2>
+            <p class="section-subtitle">Her kan du administrere kontoen din og se alle funksjoner</p>
+        </div>
+        <div class="dashboard-nav">
+            <a href="#" class="active" onclick="showDashboardTab('overview'); return false;">Oversikt</a>
+            <a href="#" onclick="showDashboardTab('earnings'); return false;">Inntekter</a>
+            <a href="#" onclick="showDashboardTab('leads'); return false;">Leads</a>
+            <a href="#" onclick="showDashboardTab('settings'); return false;">Innstillinger</a>
+        </div>
+        <div id="dashboard-overview" class="dashboard-content active">
+            <div class="dashboard-overview">
+                <div class="dashboard-stat-card">
+                    <h4>Total Balanse</h4>
+                    <div class="value" id="dashboard-balance">$0.00</div>
+                    <div class="change">+12% denne uken</div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h4>XTC Tokens</h4>
+                    <div class="value" id="dashboard-xtc">0</div>
+                    <div class="change">+5% i dag</div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h4>Referanser</h4>
+                    <div class="value" id="dashboard-referrals">0</div>
+                    <div class="change">+2 denne måneden</div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h4>Leads</h4>
+                    <div class="value" id="dashboard-leads">0</div>
+                    <div class="change">+5 i dag</div>
+                </div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 15px; padding: 1.5rem; margin-bottom: 2rem;">
+                <h4 style="margin-bottom: 1rem;">Rask Start</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <button class="btn btn-primary" onclick="startDemo('ad')">Start Ad Demo</button>
+                    <button class="btn btn-primary" onclick="startDemo('search')">Start Søk Demo</button>
+                    <button class="btn btn-primary" onclick="startDemo('privacy')">Test Ghost Protocol</button>
+                    <button class="btn btn-secondary" onclick="startDemo('leadlock')">Test Lead Lock</button>
+                </div>
+            </div>
+        </div>
+        <div id="dashboard-earnings" class="dashboard-content">
+            <h3 style="margin-bottom: 1.5rem;">Inntektskilder</h3>
+            <div id="earnings-list"></div>
+        </div>
+        <div id="dashboard-leads" class="dashboard-content">
+            <h3 style="margin-bottom: 1.5rem;">Dine Leads</h3>
+            <div id="leads-list"></div>
+        </div>
+        <div id="dashboard-settings" class="dashboard-content">
+            <h3 style="margin-bottom: 1.5rem;">Innstillinger</h3>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 15px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                <h4 style="margin-bottom: 1rem;">Profil</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Navn</label>
+                        <input type="text" class="form-input" id="settings-name" placeholder="Ditt navn">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">E-post</label>
+                        <input type="email" class="form-input" id="settings-email" placeholder="Din e-post">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Referanskode</label>
+                        <input type="text" class="form-input" id="settings-referral" readonly>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()" style="margin-top: 1rem;">Lagre</button>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 15px; padding: 1.5rem;">
+                <button class="btn btn-danger" onclick="logout()" style="margin-top: 1rem;">Logg ut</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal" id="login-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Logg inn</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="login(event)">
+                    <div class="form-group">
+                        <label class="form-label">E-post</label>
+                        <input type="email" class="form-input" id="login-email" placeholder="Din e-post" required>
+                    </div>
+                    <div class="form-group password-toggle">
+                        <label class="form-label">Passord</label>
+                        <input type="password" class="form-input" id="login-password" placeholder="Ditt passord" required>
+                        <i class="fas fa-eye password-toggle-icon" onclick="togglePassword('login-password', this)"></i>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-block">Logg inn</button>
+                    </div>
+                </form>
+                <div class="modal-footer">
+                    <a href="#" onclick="showModal('register'); return false;">Opprett konto</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="register-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Opprett konto</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="register(event)">
+                    <div class="form-group">
+                        <label class="form-label">Navn</label>
+                        <input type="text" class="form-input" id="register-name" placeholder="Ditt navn" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">E-post</label>
+                        <input type="email" class="form-input" id="register-email" placeholder="Din e-post" required>
+                    </div>
+                    <div class="form-group password-toggle">
+                        <label class="form-label">Passord</label>
+                        <input type="password" class="form-input" id="register-password" placeholder="Ditt passord" required minlength="8">
+                        <i class="fas fa-eye password-toggle-icon" onclick="togglePassword('register-password', this)"></i>
+                    </div>
+                    <div class="form-group password-toggle">
+                        <label class="form-label">Bekreft passord</label>
+                        <input type="password" class="form-input" id="register-confirm" placeholder="Bekreft passord" required minlength="8">
+                        <i class="fas fa-eye password-toggle-icon" onclick="togglePassword('register-confirm', this)"></i>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Konto type</label>
+                        <select class="form-select" id="register-type">
+                            <option value="user">Personlig bruker</option>
+                            <option value="business">Bedrift</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-block">Opprett konto</button>
+                    </div>
+                </form>
+                <div class="modal-footer">
+                    Allerede bruker? <a href="#" onclick="showModal('login'); return false;">Logg inn</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="demo-modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="demo-title">Demo</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="demo-content"></div>
+        </div>
+    </div>
+
+    <div class="alert-overlay" id="alert-overlay"></div>
+
+    <script>
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('xiantronix_users')) || {};
+        let earnings = JSON.parse(localStorage.getItem('xiantronix_earnings')) || {};
+        let leads = JSON.parse(localStorage.getItem('xiantronix_leads')) || {};
+
+        if (Object.keys(users).length === 0) {
+            users = {
+                user1: {
+                    id: 'user1',
+                    name: 'John Doe',
+                    email: 'john@example.com',
+                    password: 'password123',
+                    type: 'user',
+                    balance: { usd: 250.50, xtc: 150 },
+                    referrals: 3,
+                    referralCode: 'XTR-ABC123',
+                    createdAt: '2024-01-15'
+                },
+                business1: {
+                    id: 'business1',
+                    name: 'Acme Corp',
+                    email: 'contact@acme.com',
+                    password: 'business123',
+                    type: 'business',
+                    balance: { usd: 1000, xtc: 500 },
+                    leads: 42,
+                    createdAt: '2024-01-10'
+                }
+            };
+            earnings = {
+                user1: [
+                    { id: 'earn1', type: 'ad', amount: 15.50, date: '2024-01-20', status: 'completed' },
+                    { id: 'earn2', type: 'search', amount: 2.50, date: '2024-01-19', status: 'completed' },
+                    { id: 'earn3', type: 'referral', amount: 100.00, date: '2024-01-18', status: 'completed' }
+                ],
+                business1: [
+                    { id: 'earn1', type: 'leadlock', amount: 500.00, date: '2024-01-20', status: 'completed' }
+                ]
+            };
+            leads = {
+                business1: [
+                    { id: 'lead1', name: 'Ola Nordmann', email: 'ola@nordmann.no', phone: '+47 123 45 678', status: 'new', date: '2024-01-20' },
+                    { id: 'lead2', name: 'Kari Hansen', email: 'kari@hansen.no', phone: '+47 234 56 789', status: 'contacted', date: '2024-01-19' },
+                    { id: 'lead3', name: 'Per Olsen', email: 'per@olsen.no', phone: '+47 345 67 890', status: 'converted', date: '2024-01-18' }
+                ]
+            };
+            localStorage.setItem('xiantronix_users', JSON.stringify(users));
+            localStorage.setItem('xiantronix_earnings', JSON.stringify(earnings));
+            localStorage.setItem('xiantronix_leads', JSON.stringify(leads));
+        }
+
+        function init() {
+            const savedUser = localStorage.getItem('xiantronix_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUI();
+            }
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        function openModal(modalName) {
+            document.getElementById('modal-overlay').classList.add('active');
+            document.getElementById(modalName + '-modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('active');
+            document.querySelectorAll('.modal').forEach(modal => modal.style.display = 'none');
+        }
+
+        function showModal(modalName) {
+            closeModal();
+            openModal(modalName);
+        }
+
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function register(event) {
+            event.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            const type = document.getElementById('register-type').value;
+            if (password !== confirm) {
+                showAlert('Passordene stemmer ikke overens', 'error');
+                return;
+            }
+            if (Object.values(users).some(u => u.email === email)) {
+                showAlert('E-postadressen er allerede i bruk', 'error');
+                return;
+            }
+            const userId = 'user' + Date.now();
+            const referralCode = 'XTR-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+            users[userId] = {
+                id: userId,
+                name: name,
+                email: email,
+                password: password,
+                type: type,
+                balance: { usd: 10.00, xtc: 5 },
+                referrals: 0,
+                referralCode: referralCode,
+                createdAt: new Date().toISOString().split('T')[0]
+            };
+            localStorage.setItem('xiantronix_users', JSON.stringify(users));
+            showAlert('Konto opprettet vellykket!', 'success');
+            closeModal();
+            loginWithCredentials(email, password);
+        }
+
+        function login(event) {
+            if (event) event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            loginWithCredentials(email, password);
+        }
+
+        function loginWithCredentials(email, password) {
+            const user = Object.values(users).find(u => u.email === email && u.password === password);
+            if (!user) {
+                showAlert('Ugyldig e-post eller passord', 'error');
+                return;
+            }
+            currentUser = user;
+            localStorage.setItem('xiantronix_current_user', JSON.stringify(currentUser));
+            showAlert('Velkommen tilbake, ' + user.name + '!', 'success');
+            closeModal();
+            updateUI();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('xiantronix_current_user');
+            updateUI();
+            showAlert('Du har blitt logget ut', 'info');
+            hideDashboard();
+        }
+
+        function updateUI() {
+            const headerActions = document.querySelector('.header-actions');
+            if (currentUser) {
+                headerActions.innerHTML = '<div class="user-menu"><div class="user-avatar">' + currentUser.name.charAt(0) + '</div><span class="user-name">' + currentUser.name + '</span></div>';
+            } else {
+                headerActions.innerHTML = '<a href="#" class="cta-button cta-button-secondary" onclick="openModal('login'); return false;">Logg inn</a><a href="#" class="cta-button" onclick="openModal('register'); return false;">Bli med</a>';
+            }
+            if (document.querySelector('.dashboard.active')) updateDashboard();
+        }
+
+        function showDashboard() {
+            if (!currentUser) {
+                showAlert('Vennligst logg inn først', 'warning');
+                openModal('login');
+                return;
+            }
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.add('active'));
+            showDashboardTab('overview');
+            document.getElementById('dashboard').scrollIntoView({ behavior: 'smooth' });
+            updateDashboard();
+        }
+
+        function hideDashboard() {
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+        }
+
+        function showDashboardTab(tabName) {
+            document.querySelectorAll('.dashboard-nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.dashboard-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('dashboard-' + tabName).classList.add('active');
+            updateDashboardTab(tabName);
+        }
+
+        function updateDashboard() {
+            if (!currentUser) return;
+            document.getElementById('dashboard-balance').textContent = '$' + currentUser.balance.usd.toFixed(2);
+            document.getElementById('dashboard-xtc').textContent = currentUser.balance.xtc.toFixed(2);
+            document.getElementById('dashboard-referrals').textContent = currentUser.referrals;
+            document.getElementById('dashboard-leads').textContent = (currentUser.type === 'business' && leads[currentUser.id]) ? leads[currentUser.id].length : '0';
+            document.getElementById('settings-name').value = currentUser.name;
+            document.getElementById('settings-email').value = currentUser.email;
+            document.getElementById('settings-referral').value = currentUser.referralCode;
+            updateEarnings();
+            updateLeads();
+        }
+
+        function updateDashboardTab(tabName) {
+            if (tabName === 'earnings') updateEarnings();
+            if (tabName === 'leads') updateLeads();
+        }
+
+        function updateEarnings() {
+            const list = document.getElementById('earnings-list');
+            const userEarnings = earnings[currentUser.id] || [];
+            if (userEarnings.length === 0) {
+                list.innerHTML = '<p style="color: rgba(255, 255, 255, 0.5);">Ingen inntekter ennå</p>';
+                return;
+            }
+            list.innerHTML = userEarnings.map(e => '<div style="background: rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:1rem; margin-bottom:1rem;"><strong>' + e.type + '</strong>: $' + e.amount.toFixed(2) + ' (' + e.date + ')</div>').join('');
+        }
+
+        function updateLeads() {
+            const list = document.getElementById('leads-list');
+            const userLeads = leads[currentUser.id] || [];
+            if (userLeads.length === 0) {
+                list.innerHTML = '<p style="color: rgba(255, 255, 255, 0.5);">Ingen leads ennå</p>';
+                return;
+            }
+            list.innerHTML = userLeads.map(l => '<div style="background: rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:1rem; margin-bottom:1rem;"><strong>' + l.name + '</strong><br>' + l.email + '<br><span style="color:var(--success);">' + l.status + '</span></div>').join('');
+        }
+
+        function saveSettings() {
+            const name = document.getElementById('settings-name').value;
+            const email = document.getElementById('settings-email').value;
+            if (!name || !email) {
+                showAlert('Vennligst fyll inn alle feltene', 'error');
+                return;
+            }
+            currentUser.name = name;
+            currentUser.email = email;
+            localStorage.setItem('xiantronix_users', JSON.stringify(users));
+            localStorage.setItem('xiantronix_current_user', JSON.stringify(currentUser));
+            showAlert('Innstillinger lagret!', 'success');
+            updateUI();
+        }
+
+
+        function startDemo(type) {
+            if (!currentUser) {
+                showAlert('Vennligst logg inn først', 'warning');
+                openModal('login');
+                return;
+            }
+            switch(type) {
+                case 'ad':
+                    showDemoModal('Ad Revenue', '<p>Du tjener $0.10 for å se annonsen!</p><button class="btn btn-primary" onclick="addEarning('ad', 0.10); closeModal();">Fullfør</button>');
+                    break;
+                case 'search':
+                    showDemoModal('Search', '<p>Du tjener $0.05 for søket!</p><button class="btn btn-primary" onclick="addEarning('search', 0.05); closeModal();">Fullfør</button>');
+                    break;
+                case 'privacy':
+                    showDemoModal('Privacy', '<p>Ghost Protocol blokkerte 5 trackere! Du tjener $0.05!</p><button class="btn btn-primary" onclick="addEarning('privacy', 0.05); closeModal();">Fullfør</button>');
+                    break;
+                case 'referral':
+                    showDemoModal('Referral', '<p>Del koden: <strong>' + currentUser.referralCode + '</strong></p><p>Du tjener $100 per person!</p>');
+                    break;
+                case 'staking':
+                    showDemoModal('Staking', '<p>Stake XTC og tjen 5% APY!</p><button class="btn btn-primary" onclick="addEarning('staking', 0.04); closeModal();">Fullfør</button>');
+                    break;
+                case 'listening':
+                    showDemoModal('Listening Rewards', '<p>Lytt til musikk og podcasts!</p><p>$0.02 per minutt!</p><button class="btn btn-primary" onclick="addEarning('listening', 0.20); closeModal();">Fullfør (10 min)</button>');
+                    break;
+                case 'watching':
+                    showDemoModal('Watching Rewards', '<p>Se opplæringsvideoer!</p><p>$0.05 per minutt!</p><button class="btn btn-primary" onclick="addEarning('watching', 0.50); closeModal();">Fullfør (10 min)</button>');
+                    break;
+                case 'leadlock':
+                    showDemoModal('Lead Lock', '<p>Legg til en ny lead:</p><input type="text" id="demo-lead-name" class="form-input" placeholder="Navn"><button class="btn btn-primary" onclick="addLead(); closeModal();" style="margin-top:1rem;">Legg til</button>');
+                    break;
+                case 'aiagent':
+                    showDemoModal('AI Sales Agent', '<p>AI Sales Agent aktivert!</p><p>Spar $50K/år på salgskostnader!</p><button class="btn btn-primary" onclick="addEarning('aiagent', 100); closeModal();">Fullfør</button>');
+                    break;
+                case 'spy':
+                    showDemoModal('Competitor Spy', '<p>Konkurrentanalyse fullført!</p><p>Spar $30K/år på markedsforskning!</p><button class="btn btn-primary" onclick="addEarning('spy', 50); closeModal();">Fullfør</button>');
+                    break;
+                case 'analytics':
+                    showDemoModal('Smart Analytics', '<p>Smart Analytics aktivert!</p><p>Spar $20K/år på analyseverktøy!</p><button class="btn btn-primary" onclick="addEarning('analytics', 25); closeModal();">Fullfør</button>');
+                    break;
+                case 'survey':
+                    showDemoModal('Survey', '<p>Fullfør undersøkelsen!</p><p>$5 belønning!</p><button class="btn btn-primary" onclick="addEarning('survey', 5); closeModal();">Fullfør</button>');
+                    break;
+                case 'gaming':
+                    showDemoModal('Gaming', '<p>Spill oppgaven!</p><p>$2 belønning!</p><button class="btn btn-primary" onclick="addEarning('gaming', 2); closeModal();">Fullfør</button>');
+                    break;
+                case 'cashback':
+                    showDemoModal('Cashback', '<p>Kjøp via våre partnere!</p><p>5% cashback!</p><button class="btn btn-primary" onclick="addEarning('cashback', 5); closeModal();">Fullfør</button>');
+                    break;
+                case 'daily':
+                    showDemoModal('Daily Bonus', '<p>Daglig bonus!</p><p>$10 belønning!</p><button class="btn btn-primary" onclick="addEarning('daily', 10); closeModal();">Kreve</button>');
+                    break;
+                case 'monthly':
+                    showDemoModal('Monthly Rewards', '<p>Se topp 10 brukere!</p><p>Vinn opptil $1000!</p><button class="btn btn-primary" onclick="showAlert('Leaderboard vises snart!', 'info'); closeModal();">Se Leaderboard</button>');
+                    break;
+                case 'airdrop':
+                    showDemoModal('XTC Airdrop', '<p>Kreve gratis XTC!</p><p>50 XTC belønning!</p><button class="btn btn-primary" onclick="addXTC(50); closeModal();">Kreve</button>');
+                    break;
+            }
+        }
+
+        function addXTC(amount) {
+            currentUser.balance.xtc += amount;
+            localStorage.setItem('xiantronix_users', JSON.stringify(users));
+            localStorage.setItem('xiantronix_current_user', JSON.stringify(currentUser));
+            updateDashboard();
+            showAlert('Du mottok ' + amount + ' XTC!', 'success');
+        }
+
+
+        function addEarning(type, amount) {
+            if (!earnings[currentUser.id]) earnings[currentUser.id] = [];
+            earnings[currentUser.id].push({
+                id: 'earn-' + Date.now(),
+                type: type,
+                amount: amount,
+                date: new Date().toISOString().split('T')[0],
+                status: 'completed'
+            });
+            currentUser.balance.usd += amount;
+            localStorage.setItem('xiantronix_users', JSON.stringify(users));
+            localStorage.setItem('xiantronix_earnings', JSON.stringify(earnings));
+            updateDashboard();
+            showAlert('Du tjente $' + amount.toFixed(2) + '!', 'success');
+        }
+
+        function addLead() {
+            const name = document.getElementById('demo-lead-name').value;
+            if (!name) {
+                showAlert('Vennligst fyll inn navn', 'error');
+                return;
+            }
+            if (!leads[currentUser.id]) leads[currentUser.id] = [];
+            leads[currentUser.id].push({
+                id: 'lead-' + Date.now(),
+                name: name,
+                email: 'demo@example.com',
+                phone: '+47 123 45 678',
+                status: 'new',
+                date: new Date().toISOString().split('T')[0]
+            });
+            localStorage.setItem('xiantronix_leads', JSON.stringify(leads));
+            updateDashboard();
+            showAlert('Lead lagt til!', 'success');
+        }
+
+        function showDemoModal(title, content) {
+            document.getElementById('demo-title').textContent = title;
+            document.getElementById('demo-content').innerHTML = content;
+            showModal('demo');
+        }
+
+        function showAlert(message, type = 'info') {
+            const overlay = document.getElementById('alert-overlay');
+            const alertId = 'alert-' + Date.now();
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-' + type;
+            alert.id = alertId;
+            let icon = '';
+            switch(type) {
+                case 'success': icon = '<i class="fas fa-check-circle alert-icon"></i>'; break;
+                case 'warning': icon = '<i class="fas fa-exclamation-circle alert-icon"></i>'; break;
+                case 'error': icon = '<i class="fas fa-exclamation-triangle alert-icon"></i>'; break;
+                default: icon = '<i class="fas fa-info-circle alert-icon"></i>';
+            }
+            alert.innerHTML = icon + '<div class="alert-content"><div class="alert-title">' + type + '</div><div class="alert-message">' + message + '</div></div><button class="alert-close" onclick="removeAlert('' + alertId + '')"><i class="fas fa-times"></i></button>';
+            overlay.appendChild(alert);
+            setTimeout(() => removeAlert(alertId), 5000);
+        }
+
+        function removeAlert(alertId) {
+            const alert = document.getElementById(alertId);
+            if (alert) alert.remove();
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function highlightFeature(feature) {
+            document.getElementById(feature).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

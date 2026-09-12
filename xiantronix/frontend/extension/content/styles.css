@@ -1,0 +1,173 @@
+/* XIANTRONIX Browser Extension - Content Styles */
+
+/* Xiantronix overlay for protected pages */
+.xtr-protected-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 999999999;
+    background: transparent;
+}
+
+/* Highlight protected elements */
+.xtr-protected,
+[data-xtr-protected="true"] {
+    position: relative;
+}
+
+.xtr-protected::after,
+[data-xtr-protected="true"]::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Encrypted input styling */
+input[data-xtr-encrypted="true"],
+textarea[data-xtr-encrypted="true"] {
+    background: rgba(0, 212, 255, 0.05) !important;
+    border-color: rgba(0, 212, 255, 0.3) !important;
+}
+
+/* Blocked tracker indicator */
+.xtr-tracker-blocked {
+    display: none;
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: rgba(16, 185, 129, 0.9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 999999;
+    animation: xtr-fadeIn 0.3s ease;
+}
+
+.xtr-tracker-blocked.show {
+    display: block;
+}
+
+@keyframes xtr-fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reward notification */
+.xtr-reward-notification {
+    position: fixed;
+    top: 60px;
+    right: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 999999;
+    animation: xtr-slideIn 0.3s ease, xtr-fadeOut 0.3s ease 2.7s forwards;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.xtr-reward-notification::before {
+    content: '+$';
+    margin-right: 4px;
+}
+
+@keyframes xtr-slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes xtr-fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Ghost Protocol active indicator */
+.xtr-ghost-indicator {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    z-index: 999999;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    cursor: pointer;
+}
+
+.xtr-ghost-indicator:hover {
+    transform: scale(1.1);
+}
+
+.xtr-ghost-indicator::after {
+    content: '👻';
+}
+
+/* Lead Protector active indicator */
+.xtr-lead-indicator {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #ff6b6b, #f5576c);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    z-index: 999999;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    cursor: pointer;
+}
+
+.xtr-lead-indicator:hover {
+    transform: scale(1.1);
+}
+
+.xtr-lead-indicator::after {
+    content: '🔒';
+}
+
+/* Ignore class for our own elements */
+.xtr-ignore {
+    all: unset;
+    display: inline;
+    cursor: default;
+}

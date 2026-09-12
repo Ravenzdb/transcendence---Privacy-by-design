@@ -1,0 +1,50 @@
+{
+  "name": "xiantronix-blockchain",
+  "version": "1.0.0",
+  "description": "Xiantronix Blockchain Smart Contracts - XTC Token and Staking Pool",
+  "main": "scripts/index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:coverage": "hardhat coverage",
+    "deploy": "hardhat run scripts/deploy.js --network mainnet",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network goerli",
+    "deploy:localhost": "hardhat run scripts/deploy.js --network localhost",
+    "verify": "hardhat verify --network mainnet",
+    "verify:testnet": "hardhat verify --network goerli",
+    "node": "hardhat node",
+    "flatten": "hardhat flatten contracts/XiantronixToken.sol > flattened/XiantronixToken_flattened.sol",
+    "flatten:staking": "hardhat flatten contracts/StakingPool.sol > flattened/StakingPool_flattened.sol"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "smart-contracts",
+    "defi",
+    "staking",
+    "token",
+    "xiantronix",
+    "xtc"
+  ],
+  "author": "Xiantronix Team",
+  "license": "MIT",
+  "dependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "@openzeppelin/hardhat-upgrades": "^3.0.0",
+    "hardhat": "^2.19.0",
+    "hardhat-deploy": "^0.11.45",
+    "hardhat-gas-reporter": "^1.0.9",
+    "solidity-coverage": "^0.8.5",
+    "@nomicfoundation/hardhat-verify": "^2.0.0"
+  },
+  "devDependencies": {
+    "chai": "^4.3.8",
+    "ethers": "^6.9.0",
+    "mocha": "^10.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=600, height=600">
+    <title>XIANTRONIX Innstillinger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f8fafc;
+            min-height: 600px;
+            padding: 0;
+        }
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d4ff, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+        .section-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .settings-grid {
+            display: grid;
+            gap: 1rem;
+        }
+        .setting-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+        .setting-label {
+            font-weight: 500;
+        }
+        .setting-description {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .toggle {
+            width: 50px;
+            height: 26px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .toggle.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .toggle.active::after {
+            left: 27px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #f5576c);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 0.9rem;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">XIANTRONIX</div>
+            <span>Innstillinger</span>
+        </div>
+    </div>
+    
+    <div class="main">
+        <div class="section">
+            <h2 class="section-title">Statistikk</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-earned">$0.00</div>
+                    <div class="stat-label">Total Tjent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="today-earned">$0.00</div>
+                    <div class="stat-label">I dag</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="trackers-blocked">0</div>
+                    <div class="stat-label">Trackere Blokkert</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="leads-protected">0</div>
+                    <div class="stat-label">Leads Beskyttet</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2 class="section-title">Personvern</h2>
+            <p class="section-description">Konfigurer Ghost Protocol og personverninnstillinger</p>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Ghost Protocol</div>
+                            <div class="setting-description">Blokkerer alle former for sporing</div>
+                        </div>
+                        <div class="toggle active" id="ghost-toggle" onclick="toggleSetting('ghost_protocol_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Canvas Beskyttelse</div>
+                            <div class="setting-description">Blokkerer canvas fingeravtrykk</div>
+                        </div>
+                        <div class="toggle active" id="canvas-toggle" onclick="toggleSetting('canvas_protection_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">WebRTC Beskyttelse</div>
+                            <div class="setting-description">Skjuler IP-adresse</div>
+                        </div>
+                        <div class="toggle active" id="webrtc-toggle" onclick="toggleSetting('webrtc_protection_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">WebGL Beskyttelse</div>
+                            <div class="setting-description">Blokkerer 3D fingeravtrykk</div>
+                        </div>
+                        <div class="toggle active" id="webgl-toggle" onclick="toggleSetting('webgl_protection_enabled')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2 class="section-title">Inntektsystem</h2>
+            <p class="section-description">Konfigurer hvordan du tjener penger</p>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Annonser</div>
+                            <div class="setting-description">Tjen penger på annonser</div>
+                        </div>
+                        <div class="toggle active" id="ads-toggle" onclick="toggleSetting('ads_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Søk</div>
+                            <div class="setting-description">Tjen penger på søk</div>
+                        </div>
+                        <div class="toggle active" id="search-toggle" onclick="toggleSetting('search_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Personvern Belønninger</div>
+                            <div class="setting-description">Tjen penger på blokkerte trackere</div>
+                        </div>
+                        <div class="toggle active" id="privacy-toggle" onclick="toggleSetting('privacy_rewards_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Lytte Belønninger</div>
+                            <div class="setting-description">Tjen penger på musikk og podcasts</div>
+                        </div>
+                        <div class="toggle active" id="listening-toggle" onclick="toggleSetting('listening_rewards_enabled')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2 class="section-title">For Bedrifter</h2>
+            <p class="section-description">Konfigurer Lead Protector og forretningsfunksjoner</p>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Lead Lock</div>
+                            <div class="setting-description">Krypterer alle leads</div>
+                        </div>
+                        <div class="toggle active" id="leadlock-toggle" onclick="toggleSetting('leadlock_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">AI Sales Agent</div>
+                            <div class="setting-description">Automatiser salg</div>
+                        </div>
+                        <div class="toggle" id="aiagent-toggle" onclick="toggleSetting('aiagent_enabled')"></div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Competitor Spy</div>
+                            <div class="setting-description">Anonym konkurrentanalyse</div>
+                        </div>
+                        <div class="toggle" id="spy-toggle" onclick="toggleSetting('spy_enabled')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2 class="section-title">Konto</h2>
+            <p class="section-description">Administrer kontoen din</p>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <div class="form-group">
+                        <label class="form-label">Navn</label>
+                        <input type="text" class="form-input" id="user-name" placeholder="Ditt navn">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">E-post</label>
+                        <input type="email" class="form-input" id="user-email" placeholder="Din e-post">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Referanskode</label>
+                        <input type="text" class="form-input" id="user-referral" readonly>
+                    </div>
+                    <button class="btn" onclick="saveProfile()">Lagre Profil</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="section">
+            <h2 class="section-title">Avansert</h2>
+            <p class="section-description">Avanserte innstillinger</p>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Debug Mode</div>
+                            <div class="setting-description">Vis debug informasjon</div>
+                        </div>
+                        <div class="toggle" id="debug-toggle" onclick="toggleSetting('debug_enabled')"></div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="resetSettings()">Nullstill Innstillinger</button>
+                    <button class="btn btn-secondary" onclick="exportData()">Eksporter Data</button>
+                    <button class="btn btn-danger" onclick="clearData()">Slett All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="options.js"></script>
+</body>
+</html>
